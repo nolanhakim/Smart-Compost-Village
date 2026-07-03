@@ -199,6 +199,40 @@
                   }, 1500);
               },
               
+              confirmDeleteLog(dbId) {
+                   if (typeof Swal === 'undefined') {
+                       if (confirm('Apakah Anda yakin ingin menghapus data setoran ini?')) {
+                           const form = document.getElementById('delete-log-form');
+                           form.action = '/admin/deposits/' + dbId;
+                           form.submit();
+                       }
+                       return;
+                   }
+
+                   Swal.fire({
+                       title: 'Hapus Log Setoran?',
+                       text: 'Apakah Anda yakin ingin menghapus data setoran ini secara permanen?',
+                       icon: 'warning',
+                      showCancelButton: true,
+                      confirmButtonText: 'Ya, Hapus',
+                      cancelButtonText: 'Batal',
+                      buttonsStyling: false,
+                      customClass: {
+                          popup: 'rounded-[24px] p-8 shadow-2xl bg-white border border-slate-100',
+                          title: 'text-2xl font-bold text-slate-800 tracking-tight mt-4',
+                          htmlContainer: 'text-sm text-slate-500 font-medium leading-relaxed mt-2',
+                          confirmButton: 'bg-red-600 hover:bg-red-700 text-white font-semibold text-xs tracking-wide uppercase px-6 py-3 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 cursor-pointer mt-4 mr-3 min-w-[100px]',
+                          cancelButton: 'bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs tracking-wide uppercase px-6 py-3 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 cursor-pointer mt-4 min-w-[100px]'
+                      }
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          const form = document.getElementById('delete-log-form');
+                          form.action = '/admin/deposits/' + dbId;
+                          form.submit();
+                      }
+                  });
+               },
+
               submitDeposit() {
                   if (!this.depositForm.rwName || !this.depositForm.weight || !this.depositForm.category) {
                       this.showToast('Silakan lengkapi semua kolom form!');
@@ -350,6 +384,12 @@
                         @csrf
                     </form>
 
+                    <!-- Delete Log Form (hidden) -->
+                    <form id="delete-log-form" method="POST" class="hidden">
+                        @csrf
+                        @method('DELETE')
+                    </form>
+
                     <!-- Profile Wrapper -->
                     <div @click="profileModalOpen = true" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-all">
                         <div class="text-right hidden sm:block">
@@ -383,10 +423,6 @@
                     <div class="flex items-center gap-2">
                         <span class="w-6 h-6 rounded-md bg-[#1e5c3f] text-white flex items-center justify-center font-black">V</span>
                         <span>Smart Compost Village © 2026</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span>dibuat oleh</span>
-                        <a href="https://nolanhakim.my.id" target="_blank" class="text-[#1e5c3f] hover:underline transition-all">nul</a>
                     </div>
                 </footer>
 

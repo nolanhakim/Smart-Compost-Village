@@ -204,6 +204,7 @@ Route::middleware('auth')->group(function () {
             );
             return response()->json(['success' => true]);
         });
+        Route::delete('/admin/deposits/{log}', [App\Http\Controllers\CompostLogController::class, 'destroy'])->name('admin.deposits.destroy');
     });
 
     // Compost Log Submission

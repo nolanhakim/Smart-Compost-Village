@@ -79,6 +79,7 @@
           x-init="$nextTick(() => { @if($errors->any()) showToast({{ json_encode($errors->first()) }}, 'error') @elseif(session('success')) showToast({{ json_encode(session('success')) }}, 'success') @elseif(session('error')) showToast({{ json_encode(session('error')) }}, 'error') @endif })"
           x-data="{
               currentRole: 'warga',
+              isSubmitting: false,
               activeTab: {{ json_encode(in_array(request()->query('tab'), ['dashboard', 'add_deposit', 'logbook', 'education']) ? request()->query('tab') : 'dashboard') }},
               mobileMenuOpen: false,
               selectedDateFilter: '',
@@ -321,10 +322,6 @@
                     <div class="flex items-center gap-2">
                         <span class="w-6 h-6 rounded-md bg-[#1e5c3f] text-white flex items-center justify-center font-black">V</span>
                         <span>Smart Compost Village © 2026</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span>dibuat oleh</span>
-                        <a href="https://nolanhakim.my.id" target="_blank" class="text-[#1e5c3f] hover:underline transition-all">nul</a>
                     </div>
                 </footer>
 

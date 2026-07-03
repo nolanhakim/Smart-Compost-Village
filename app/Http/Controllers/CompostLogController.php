@@ -62,4 +62,22 @@ class CompostLogController extends Controller
 
         return redirect('/?tab=logbook')->with('success', 'Data Setoran Sampah Organik Berhasil Disimpan!');
     }
+
+    /**
+     * Remove the specified compost log from storage.
+     */
+    public function destroy(CompostLog $log)
+    {
+        // Log the activity before deleting
+        \App\Models\ActivityLog::log(
+            'Menghapus Setoran Sampah',
+            'Transaksi',
+            'Menghapus setoran ' . $log->berat_sampah . ' Kg sampah organik kategori ' . $log->jenis_sampah . ' milik ' . $log->nama_penyumbang . '.',
+            'warning'
+        );
+
+        $log->delete();
+
+        return redirect('/admin?tab=logbook')->with('success', 'Data Setoran Sampah Organik Berhasil Dihapus!');
+    }
 }

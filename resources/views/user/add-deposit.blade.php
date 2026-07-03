@@ -14,7 +14,27 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <!-- Left form panel (Col-span 2) -->
         <div class="bg-white border border-[#e2e8f0] rounded-2xl shadow-sm p-6 lg:col-span-2 flex flex-col gap-5">
-            <form action="{{ route('deposits.store') }}" method="POST" class="flex flex-col gap-6">
+            <form action="{{ route('deposits.store') }}" method="POST" 
+                @submit="
+                    isSubmitting = true;
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            title: 'Mengirim Setoran...',
+                            text: 'Mohon tunggu sebentar, data setoran Anda sedang dikirim.',
+                            allowOutsideClick: false,
+                            showConfirmButton: false,
+                            customClass: {
+                                popup: 'rounded-[24px] p-8 shadow-2xl bg-white border border-slate-100',
+                                title: 'text-xl font-bold text-slate-800 tracking-tight mt-4',
+                                htmlContainer: 'text-sm text-slate-500 font-medium leading-relaxed mt-2'
+                            },
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+                    }
+                " 
+                class="flex flex-col gap-6">
                 @csrf
                 <!-- Row 1 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -66,11 +86,20 @@
 
 
                 <!-- Action button -->
-                <button type="submit" class="bg-[#1e5c3f] hover:bg-[#15462e] text-white text-xs font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all w-fit shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                <button type="submit" 
+                    :disabled="isSubmitting"
+                    :class="isSubmitting ? 'bg-[#94a3b8] cursor-not-allowed opacity-85 pointer-events-none' : 'bg-[#1e5c3f] hover:bg-[#15462e] cursor-pointer'"
+                    class="text-white text-xs font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all w-fit shadow-md">
+                    <!-- Loading Spinner -->
+                    <svg x-show="isSubmitting" class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" style="display: none;">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <!-- Normal Icon -->
+                    <svg x-show="!isSubmitting" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
                     </svg>
-                    <span>Kirim Setoran</span>
+                    <span x-text="isSubmitting ? 'Mengirim Setoran...' : 'Kirim Setoran'">Kirim Setoran</span>
                 </button>
             </form>
         </div>
